@@ -7,9 +7,10 @@
 #   * prints the archive table (the archives the xvm build consumed, by sha256).
 # Options:
 #   --remote        also ask each fork (git ls-remote) that its tag resolves to the pinned commit
-#   --locks <dir>   also check that every hosted row of <dir>/guest/licenses/sources.lock for these
-#                   components and the archive of <dir>/guest/kernel/linux.lock appear here with the
-#                   same sha256 (<dir> = an xvm checkout; this repository is its submodule sources/)
+#   --locks <dir>   also check that every hosted row of <dir>/guest/base/licenses/sources.lock (its
+#                   kind=text rows excepted: the xvm site serves those) and the archive of
+#                   <dir>/guest/base/kernel/linux.lock appear here with the same sha256 (<dir> = an xvm
+#                   checkout; this repository is its submodule sources/)
 # Needs only bash, git, sed/awk and sha256sum or shasum (curl is not used; --remote uses git).
 set -euo pipefail
 
@@ -21,7 +22,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --remote) REMOTE=1 ;;
     --locks) LOCKS="$2"; shift ;;
-    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "verify.sh: unknown argument $1" >&2; exit 2 ;;
   esac
   shift
@@ -120,18 +121,17 @@ while IFS= read -r p; do
 done < <(git -C "$ROOT" ls-files -s | awk '$1 == 160000 {print $4}')
 
 if [ -n "$LOCKS" ]; then
-  lock="$LOCKS/guest/licenses/sources.lock"; klock="$LOCKS/guest/kernel/linux.lock"
+  lock="$LOCKS/guest/base/licenses/sources.lock"; klock="$LOCKS/guest/base/kernel/linux.lock"
   n=0
   while read -r comp kind fname size sha url hosted; do
-    case "$comp" in busybox|openjdk25) ;; *) continue ;; esac
-    [ "$hosted" = yes ] || continue
+    [ "$hosted" = yes ] && [ "$kind" != text ] || continue
     n=$((n + 1))
     grep -qxF "$sha" <<<"$hashes" || bad "sources.lock: $comp $kind $fname ($sha) has no entry in index.json"
   done < <(grep -v '^#' "$lock")
   ksha=$(sed -n 's/^LINUX_SHA256=//p' "$klock")
   grep -qxF "$ksha" <<<"$hashes" || bad "linux.lock: LINUX_SHA256 $ksha has no entry in index.json"
-  [ "$n" -gt 0 ] || bad "sources.lock: no hosted busybox/openjdk25 rows read from $lock"
-  ok "locks: $n hosted rows of sources.lock (busybox, openjdk25) + linux.lock all in index.json"
+  [ "$n" -gt 0 ] || bad "sources.lock: no hosted rows read from $lock"
+  ok "locks: $n hosted rows of sources.lock + linux.lock all in index.json"
 fi
 
 echo

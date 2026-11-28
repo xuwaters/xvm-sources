@@ -1,6 +1,7 @@
-# The GPL components of the xvm guest image, each at the exact upstream tag its build archive came
-# from (index.json maps archive sha256 -> tag -> commit). `update = none`: a recursive clone or
-# `git submodule update --init` skips them (each is a whole source tree; Linux is ~5 GB with history).
+# The GPL and LGPL components of the xvm guest image (Linux, BusyBox, OpenJDK, GMP), each at the exact
+# upstream tag its build archive came from (index.json maps archive sha256 -> tag -> commit). `update = none`:
+# a recursive clone or `git submodule update --init` skips them (each is a whole source tree; Linux is ~5 GB with
+# history).
 # Fetch one on purpose:  git submodule update --init --checkout <path>   (shallow: depth 1)
 [submodule "linux"]
 	# tag v6.18.56 = 17ad2612c11a748b50d32eefc681344b26fea946 (fork of github.com/gregkh/linux)
@@ -19,5 +20,12 @@
 	# tag jdk-25.0.4-ga = 0b8bc780f976dab23ec798018fef0b674e885b0c (fork of github.com/openjdk/jdk25u)
 	path = openjdk/jdk25u
 	url = https://github.com/xuwaters/jdk25u.git
+	shallow = true
+	update = none
+[submodule "gmp"]
+	# tag v6.3.0 = 2c0d302da3ec408c0aef3e4b6fc0a8abb9ce205a: gmp-6.3.0.tar.xz from gmplib.org unpacked as one commit
+	# (GMP's own history is in Mercurial, gmplib.org/repo; there is no upstream git repository to fork)
+	path = gmp
+	url = https://github.com/xuwaters/gmp.git
 	shallow = true
 	update = none

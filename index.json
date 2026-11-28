@@ -1,6 +1,6 @@
 {
   "format": "xvm-sources/1",
-  "generated": "2026-10-14",
+  "generated": "2026-11-28",
   "components": [
     {
       "name": "linux",
@@ -137,6 +137,25 @@
         {"path": "alpine/openjdk25/riscv64.patch", "sha256": "fe48790a1df4b092e3ee22ea6a906ae39abb6d6a93d75c283b896cb58eb65055", "url": "https://gitlab.alpinelinux.org/alpine/aports/-/raw/5a749f43582ad0818c27b83b720fba169f72ae58/community/openjdk25/riscv64.patch"}
       ],
       "verified": "The archive URL is GitHub's tag archive of openjdk/jdk25u jdk-25.0.4-ga (git archive of the tag); downloaded 2026-10-14 it is byte-identical to the lock (119,669,964 bytes, sha256 matches) and its pax global header names commit 0b8bc780f976dab23ec798018fef0b674e885b0c, the peeled tag; the 5 Alpine aport files match the lock's sha256."
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "kind": "submodule",
+      "path": "gmp",
+      "upstream": "https://gmplib.org/download/gmp/",
+      "repo": "https://github.com/xuwaters/gmp",
+      "ref": "v6.3.0",
+      "commit": "2c0d302da3ec408c0aef3e4b6fc0a8abb9ce205a",
+      "archives": [
+        {"file": "gmp-6.3.0.tar.xz", "url": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz", "size": 2094196, "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"}
+      ],
+      "files": [
+        {"path": "alpine/gmp/APKBUILD", "sha256": "290bb17b403afbc3c70a370b7db5b262b547240f611101486d6223e488e270c0", "url": "https://gitlab.alpinelinux.org/alpine/aports/-/raw/206e7b39f7884d62a174aba4d33a42454518c1c2/main/gmp/APKBUILD"},
+        {"path": "alpine/gmp/gcc15.patch", "sha256": "fd0f1b48dbe72413efbd9c45f1ca7013d555f46c578446ce3ba202e3a9b96c6c", "url": "https://gitlab.alpinelinux.org/alpine/aports/-/raw/206e7b39f7884d62a174aba4d33a42454518c1c2/main/gmp/gcc15.patch"}
+      ],
+      "verified": "GMP publishes release tarballs and keeps its history in Mercurial (gmplib.org/repo), so there is no upstream git repository to fork: xuwaters/gmp holds the tarball unpacked as a single commit, tagged v6.3.0. On 2026-11-28 the archive was downloaded (2,094,196 bytes; sha256 matches the lock, sha512 matches Alpine's APKBUILD) and compared with git archive of tag v6.3.0 (diff -r, the file lists, the executable bits): identical in all 2,156 files and 187 directories, the same 16 executable files, no symlinks. The 2 Alpine aport files match the lock's sha256."
     }
   ]
 }
